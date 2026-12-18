@@ -35,17 +35,19 @@ jobs:
       - name: OpenSSL for Android (KDAB prebuilt)
         run: git clone --depth 1 https://github.com/KDAB/android_openssl "$HOME/Android/Sdk/android_openssl"
 
-      - name: Install Qt for Android
-        uses: jurplel/install-qt-action@v4
+      - name: Python for aqtinstall
+        uses: actions/setup-python@v5
         with:
-          version: ${{ env.QT_VERSION }}
-          host: linux
-          target: android
-          arch: android_arm64_v8a
-          modules: 'qtmultimedia qtserialport'
-          autodesktop: true
-          cache: true
-          aqtversion: '>=3.3.0'
+          python-version: '3.12'
+
+      - name: Install Qt for Android (+ desktop host tools)
+        run: |
+          pip install -q "aqtinstall>=3.3.0"
+          aqt install-qt linux desktop ${QT_VERSION} linux_gcc_64 -O "$HOME/Qt"
+          aqt install-qt all_os android ${QT_VERSION} android_arm64_v8a -m qtmultimedia qtserialport -O "$HOME/Qt"
+          ls "$HOME/Qt/${QT_VERSION}"
+          echo "QT_ROOT_DIR=$HOME/Qt/${QT_VERSION}/android_arm64_v8a" >> "$GITHUB_ENV"
+          echo "QT_HOST_PATH=$HOME/Qt/${QT_VERSION}/gcc_64" >> "$GITHUB_ENV"
 
       - name: Signing key
         env:
@@ -75,6 +77,7 @@ jobs:
             -DANDROID_SDK_ROOT="$ANDROID_SDK_ROOT" \
             -DANDROID_NDK_ROOT="$ANDROID_NDK_ROOT" \
             -DQT_ANDROID_ABIS=arm64-v8a \
+            -DQT_HOST_PATH="$QT_HOST_PATH" \
             -DQT_ANDROID_SIGN_APK=ON \
             -DDISPATCH_VERSION_CODE=${{ github.run_number }} \
             -DDISPATCH_VERSION_NAME=1.0.${{ github.run_number }}
