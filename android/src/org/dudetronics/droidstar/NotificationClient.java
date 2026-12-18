@@ -26,10 +26,10 @@ public class NotificationClient
                 m_builder = new Notification.Builder(context);
             }
 
-            Bitmap icon = BitmapFactory.decodeResource(context.getResources(), R.drawable.icon);
-            m_builder.setSmallIcon(R.drawable.icon)
+            Bitmap icon = BitmapFactory.decodeResource(context.getResources(), io.github.sillysmoll.droidstardispatch.R.drawable.icon);
+            m_builder.setSmallIcon(io.github.sillysmoll.droidstardispatch.R.drawable.icon)
                     .setLargeIcon(icon)
-                    .setContentTitle("DroidStar")
+                    .setContentTitle("DroidStar Dispatch")
                     .setContentText(message)
                     .setDefaults(Notification.DEFAULT_SOUND)
                     .setColor(Color.GREEN)
