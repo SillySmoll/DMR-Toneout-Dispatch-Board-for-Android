@@ -238,7 +238,9 @@ Item {
 	FileDialog {
 		id: fileDialog
 		title: qsTr("Choose a tone / sound file")
-		nameFilters: [ "Audio files (*.wav *.mp3 *.m4a *.ogg *.flac *.aac)", "All files (*)" ]
+		// Android's picker filters by MIME type and Qt's mapping greys out many audio
+		// files (e.g. audio/wav vs audio/x-wav), so don't filter there.
+		nameFilters: Qt.platform.os === "android" ? [] : [ "Audio files (*.wav *.mp3 *.m4a *.ogg *.flac *.aac)", "All files (*)" ]
 		onAccepted: {
 			editDialog.path = selectedFile.toString();
 			if (editNameField.text === "" || editNameField.text.startsWith("Empty")) {
