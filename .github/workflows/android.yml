@@ -28,12 +28,12 @@ jobs:
       - name: Android SDK packages
         run: |
           yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-          "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "ndk;${NDK_VERSION}" "platforms;android-34" "platforms;android-35" "build-tools;35.0.0" > /dev/null
+          "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "ndk;${NDK_VERSION}" "platforms;android-34" "build-tools;35.0.0" > /dev/null
           echo "ANDROID_NDK_ROOT=$ANDROID_SDK_ROOT/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
-          # Qt 6.7's Gradle/aapt2 can't read the newest platform jars; keep <= 35 so androiddeployqt picks one it can use.
+          # Qt 6.7's Gradle/aapt2 can't read the newest platform jars; keep <= 34 so androiddeployqt picks one it can use.
           for d in "$ANDROID_SDK_ROOT"/platforms/android-*; do
             v=$(basename "$d" | sed 's/android-//; s/-.*//')
-            if [ "$v" -gt 35 ] 2>/dev/null; then echo "removing $d"; sudo rm -rf "$d"; fi
+            if [ "$v" -gt 34 ] 2>/dev/null; then echo "removing $d"; sudo rm -rf "$d"; fi
           done
           ls "$ANDROID_SDK_ROOT/platforms"
           sudo apt-get update -qq && sudo apt-get install -y -qq ninja-build
